@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADAgentBench</title>
+<meta name="description" content="CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows.">
+<meta property="og:title" content="CADAgentBench">
+<meta property="og:description" content="Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows.">
+<meta property="og:image" content="https://cadagentbench.github.io/static/img/og.png">
+<style>
+body { max-width: 900px; margin: 40px auto; padding: 0 16px; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; color: #222; background: #fff; }
+h1, .center { text-align: center; }
+h1 { margin-bottom: 0.2em; }
+h2 { margin-top: 1.6em; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+.table-wrap { overflow-x: auto; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+</style>
+</head>
+<body>
+
+<h1>CADAgentBench</h1>
+<p class="center"><b>Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows</b></p>
+
+<p class="center">
+Jiale Liu<sup>1,*</sup>,
+Guanguan Ke<sup>1</sup>,
+Shaokun Zhang<sup>1</sup>,
+Xinchen Zhang<sup>2</sup>,
+Huazheng Wang<sup>3,4</sup>,
+Qingyun Wu<sup>1,4</sup><br>
+<sup>1</sup>Pennsylvania State University,
+<sup>2</sup>Tsinghua University,
+<sup>3</sup>Oregon State University,
+<sup>4</sup>AG2.ai<br>
+<sup>*</sup>Corresponding author: <a href="mailto:jjl7199@psu.edu">jjl7199@psu.edu</a>
+</p>
+
+<p class="center">Paper (coming soon) | Code (coming soon) | Tasks (coming soon)</p>
+
+<p><img src="static/img/teaser.webp" alt="Representative tasks and outputs of six LLM agents on CADAgentBench"></p>
+<p><small>Representative tasks and outputs of six LLM agents. In Reconstruction (top), agents rebuild a unique true-scale 3D solid from dimensioned 2D drawings, with deviations from the reference in orange. In Design (bottom), agents create or lighten a load-bearing part inside a 3D envelope with mounting, keep-out and stress constraints.</small></p>
+
+<h2>Abstract</h2>
+<p>Large language model (LLM) agents show strong promise for automating mechanical part development, from reading drawings and standards to computer-aided design and physics simulation. However, existing benchmarks remain fragmented, mostly testing single-turn shape generation without structural physics or relying on model-based judges. We introduce CADAgentBench, an agentic benchmark for end-to-end mechanical engineering workflows across closed-ended reconstruction and open-ended structural design optimization. Each task provides an interactive sandbox with 3D rendering and an in-loop solver, while an isolated rule-based verifier grades true-scale geometry and unseen load checks. We ground 200 public tasks in real industrial parts and published standards, perturbing dimensions to limit reliance on prior knowledge and verifying task solvability. We benchmark 11 frontier LLM agents, finding that the strongest achieves 75.0% overall and different model families lead two different tracks. Trajectory analysis further reveals that dense drawings remain hard despite 3D rendering, whereas design agents overfit in-loop checks and fail the final judge. These findings provide practical guidance for the broader research community.</p>
+
+<h2>Overview</h2>
+<p><img src="static/img/pipeline.webp" alt="Data curation pipeline and agent evaluation protocol"></p>
+
+<h2>Results</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Model</th><th>Harness</th><th>Overall Success (%)</th><th>Recon Mass</th><th>Recon Visual</th><th>Recon Solved (%)</th><th>Design Feasible (%)</th><th>Design Reward</th><th>Time (min)</th></tr>
+<tr><td>Gemini 4 Argon</td><td>Antigravity</td><td><b>75.0</b></td><td>0.918</td><td>0.916</td><td><b>89.0</b></td><td>61.0</td><td><b>1.082</b></td><td>60.9</td></tr>
+<tr><td>Gemini 3.8 Flash</td><td>Antigravity</td><td>51.0</td><td>0.759</td><td>0.755</td><td>47.0</td><td>55.0</td><td>0.619</td><td>53.3</td></tr>
+<tr><td>GPT-6.1 Sol</td><td>Codex</td><td>73.0</td><td><b>0.995</b></td><td><b>0.961</b></td><td>76.0</td><td><b>70.0</b></td><td>1.054</td><td>26.4</td></tr>
+<tr><td>GPT-6.1 Terra</td><td>Codex</td><td>62.0</td><td>0.930</td><td>0.886</td><td>62.0</td><td>62.0</td><td>0.738</td><td>21.6</td></tr>
+<tr><td>Claude Opus 5.5</td><td>Claude Code</td><td>63.0</td><td>0.980</td><td>0.922</td><td>65.0</td><td>61.0</td><td>0.994</td><td>44.1</td></tr>
+<tr><td>Claude Sonnet 5.5</td><td>Claude Code</td><td>26.5</td><td>0.673</td><td>0.689</td><td>30.0</td><td>23.0</td><td>0.322</td><td>38.1</td></tr>
+<tr><td>Claude Haiku 4.5</td><td>Claude Code</td><td>0.5</td><td>0.100</td><td>0.139</td><td>1.0</td><td>0.0</td><td>0.000</td><td>22.7</td></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td>Terminus-2</td><td>34.0</td><td>0.211</td><td>0.210</td><td>20.0</td><td>48.0</td><td>0.509</td><td>67.8</td></tr>
+<tr><td>Qwen3.8-27B</td><td>Terminus-2</td><td>13.5</td><td>0.181</td><td>0.220</td><td>6.0</td><td>21.0</td><td>0.247</td><td>84.1</td></tr>
+<tr><td>GLM-5.3-Flash</td><td>Terminus-2</td><td>11.0</td><td>0.208</td><td>0.263</td><td>11.0</td><td>11.0</td><td>0.124</td><td>81.5</td></tr>
+<tr><td>DeepSeek V4-Pro<sup>&dagger;</sup></td><td>Terminus-2</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>21.0</td><td>0.225</td><td>90.8</td></tr>
+</table>
+</div>
+<p><small>Best results in bold. <sup>&dagger;</sup>Text-only model, evaluated on Design only.</small></p>
+
+<h2>BibTeX</h2>
+<pre>@article{liu2026cadagentbench,
+  title   = {CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows},
+  author  = {Liu, Jiale and Ke, Guanguan and Zhang, Shaokun and Zhang, Xinchen and Wang, Huazheng and Wu, Qingyun},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+
+</body>
+</html>
