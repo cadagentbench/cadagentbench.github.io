@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CADAgentBench</title>
+  <meta name="description" content="CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows.">
+  <meta property="og:title" content="CADAgentBench">
+  <meta property="og:description" content="Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows.">
+  <meta property="og:image" content="https://cadagentbench.github.io/static/img/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css?v=20261208d">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2z"/><path d="M12 12 20.5 7.2M12 12 3.5 7.2M12 12v9.5"/></svg>
+      CADAgentBench
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tracks">Tracks</a></li>
+      <li><a href="#data">Data Explorer</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#behavior">Behavior</a></li>
+      <li><a href="#citation">Citation</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top" class="wrap">
+
+  <!-- ── HERO & CURATOR TL;DR ────────────────────────────────── -->
+  <header class="hero">
+    <div class="hero-head">
+      <h1>CADAgentBench</h1>
+      <p class="hero-sub">Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows</p>
+
+      <p class="authors">
+        Jiale Liu<sup>1</sup>,
+        Guanguan Ke<sup>1</sup>,
+        Shaokun Zhang<sup>1</sup>,
+        Xinchen Zhang<sup>2</sup>,
+        Huazheng Wang<sup>3,4</sup>,
+        Qingyun Wu<sup>1,4</sup>
+      </p>
+      <p class="affils">
+        <span><sup>1</sup>Pennsylvania State University</span>
+        <span><sup>2</sup>Tsinghua University</span>
+        <span><sup>3</sup>Oregon State University</span>
+        <span><sup>4</sup>AG2.ai</span>
+      </p>
+
+      <div class="action-row">
+        <a class="action-link primary" href="https://arxiv.org/abs/2612.06015" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2h6.5L14.5 5.5V16h-10z"/><path d="M11 2v3.5h3.5"/><path d="M7 9h5M7 12h3.5"/></svg>
+          Paper
+        </a>
+        <a class="action-link" href="#data">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 15.5 5.5v7L9 16 2.5 12.5v-7z"/><path d="M9 9 15.5 5.5M9 9 2.5 5.5M9 9v7"/></svg>
+          Data Explorer
+        </a>
+        <a class="action-link" href="#results">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h12M5 15V9.5h2.2V15M8.9 15V5.5h2.2V15M12.8 15V3H15v12"/></svg>
+          Leaderboard
+        </a>
+        <a class="action-link" href="#citation">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h9a1 1 0 0 1 1 1v12L9 12.2 3.5 15.5v-12a1 1 0 0 1 1-1z"/></svg>
+          Citation
+        </a>
+        <a class="action-link muted" href="#data" title="Code release coming soon">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 5.2 2.5 9l3.7 3.8M11.8 5.2 15.5 9l-3.7 3.8M10.2 3.8l-2.4 10.4"/></svg>
+          Code (coming soon)
+        </a>
+      </div>
+    </div>
+
+    <div class="tldr-box">
+      <p class="tldr-text">
+        <strong>CADAgentBench</strong> tests whether LLM agents can execute <strong>end-to-end mechanical engineering workflows</strong> across <strong>200 realistic tasks</strong>.
+        Each task ships as a <strong>self-contained, interactive Linux container</strong> preloaded with scriptable 3D CAD kernels, multi-view renderers, and finite element physics solvers.
+        Every task scenario is sourced from <span class="u-hl u-amber">real-world industrial parts and engineering standards</span>, <span class="u-hl u-emerald">verified solvable</span> with a reference solid, and evaluated offline by an <span class="u-hl u-blue">isolated, deterministic rule-based grader</span>.
+      </p>
+    </div>
+  </header>
+
+  <!-- ── TWO BENCHMARK TRACKS & TEASER ───────────────────────── -->
+  <section id="tracks" class="reveal">
+    <h2>
+      <svg class="h2-icon" width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h14M3 10h14M3 14.5h9"/></svg>
+      Two Evaluation Tracks
+    </h2>
+
+    <div class="tracks-grid">
+      <!-- Track 1: Reconstruction -->
+      <article class="track-card track-card--recon">
+        <div class="track-top">
+          <h3 class="track-title">
+            <span class="track-icon track-icon--recon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><circle cx="7.5" cy="10" r="2.6"/><path d="M12.5 7.5h3M12.5 10.5h3M12.5 13h2"/></svg>
+            </span>
+            Reconstruction
+          </h3>
+          <span class="track-tag track-tag--recon">Closed-ended &middot; 100 tasks</span>
+        </div>
+
+        <p class="track-question">
+          Can agents accurately reconstruct complex, true-scale 3D solids from dense 2D engineering drawings?
+        </p>
+
+        <div class="track-io">
+          <div class="io-row">
+            <span class="io-key">Input</span>
+            <span class="io-val">Multi-view 2D blueprints or a baseline script with a change order.</span>
+          </div>
+          <div class="io-row">
+            <span class="io-key">Output</span>
+            <span class="io-val">Python CAD solid graded on exact <strong>Mass</strong> and <strong>Visual</strong> match.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Track 2: Design -->
+      <article class="track-card track-card--design">
+        <div class="track-top">
+          <h3 class="track-title">
+            <span class="track-icon track-icon--design">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 17 6.3v7.4L10 17.5 3 13.7V6.3z"/><path d="M10 10 17 6.3M10 10 3 6.3M10 10v7.5"/></svg>
+            </span>
+            Design
+          </h3>
+          <span class="track-tag track-tag--design">Open-ended &middot; 100 tasks</span>
+        </div>
+
+        <p class="track-question">
+          Can agents autonomously optimize lightweight, load-bearing 3D parts under real physical constraints?
+        </p>
+
+        <div class="track-io">
+          <div class="io-row">
+            <span class="io-key">Input</span>
+            <span class="io-val">3D envelope and keep-out solids, load cases, and an optional baseline part.</span>
+          </div>
+          <div class="io-row">
+            <span class="io-key">Output</span>
+            <span class="io-val">Lightest Python CAD solid passing visible and held-out <strong>FEM</strong> checks.</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <figure class="figure-block teaser-fig">
+      <img src="static/img/teaser.webp" alt="Agent results comparison on CADAgentBench across Reconstruction and Design tasks">
+      <figcaption>
+        <strong>Representative tasks and outputs across six frontier LLM agents.</strong>
+        Orange surfaces highlight geometric deviations on Reconstruction (top), while color maps show von Mises stress distributions and Mass Efficiency scores on Design (bottom).
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ── INTERACTIVE DATA EXPLORER (macOS Terminal Workbench) ── -->
+  <section id="data" class="reveal">
+    <h2>
+      <svg class="h2-icon" width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 17 6.3v7.4L10 17.5 3 13.7V6.3z"/><path d="M10 10 17 6.3M10 10 3 6.3M10 10v7.5"/></svg>
+      Interactive Data Explorer
+    </h2>
+
+    <p class="section-lead">
+      Inspect four representative sandbox containers directly in the browser.
+      Select a task to orbit <strong>3D STEP</strong> envelopes and parts, scroll through <strong>CSV</strong> load schedules and engineering specs, or zoom into <strong>2D</strong> multi-view drawings.
+    </p>
+
+    <div id="task-tabs" class="task-tabs" role="tablist"></div>
+    <p id="task-summary" class="task-summary"></p>
+
+    <div id="sandbox-shell" class="sandbox-shell">
+      <div class="mac-titlebar">
+        <div class="mac-lights" aria-hidden="true">
+          <span class="mac-dot close"></span>
+          <span class="mac-dot min"></span>
+          <span class="mac-dot max"></span>
+        </div>
+        <div id="mac-title" class="mac-title">sandbox &mdash; workspace</div>
+        <div id="sandbox-bar-actions" class="sandbox-bar-actions"></div>
+      </div>
+
+      <div class="sandbox-cmdbar">
+        <div id="sandbox-prompt" class="sandbox-prompt"></div>
+        <span id="cmd-badge" class="cmd-badge">offline container</span>
+      </div>
+
+      <div class="sandbox-body">
+        <aside id="file-tree" class="file-tree" aria-label="Task workspace files"></aside>
+        <div class="viewer-pane">
+          <div class="viewer-subbar">
+            <span id="viewer-subbar-info" class="viewer-subbar-info"></span>
+            <div id="viewer-controls" class="viewer-controls"></div>
+          </div>
+          <div id="viewer-stage" class="viewer-stage"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MAIN RESULTS ────────────────────────────────────────── -->
+  <section id="results" class="reveal">
+    <h2>
+      <svg class="h2-icon" width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5h13M5.5 16.5V10h2.5v6.5M9.5 16.5V6h2.5v10.5M13.5 16.5V3.5H16v13"/></svg>
+      Results
+    </h2>
+
+    <div class="verdict-grid">
+      <div class="verdict-card verdict-card--blue">
+        <span class="verdict-num">75.0%</span>
+        <span class="verdict-title">Substantial headroom remains</span>
+        <p class="verdict-desc"><strong>Gemini 4 Argon</strong> (75.0%) and <strong>GPT-6.1 Sol</strong> (73.0%) lead overall, yet every evaluated agent still fails roughly one task in four.</p>
+      </div>
+      <div class="verdict-card verdict-card--amber">
+        <span class="verdict-num"><span class="c-blue">89%</span> <span class="c-muted">vs</span> <span class="c-amber">70%</span></span>
+        <span class="verdict-title">Different families lead each track</span>
+        <p class="verdict-desc"><strong>Gemini 4 Argon</strong> leads Reconstruction at <strong>89.0%</strong>, whereas <strong>GPT-6.1 Sol</strong> leads Design feasibility at <strong>70.0%</strong>.</p>
+      </div>
+      <div class="verdict-card verdict-card--emerald">
+        <span class="verdict-num">48.0%</span>
+        <span class="verdict-title">Solver feedback lifts open-weight models</span>
+        <p class="verdict-desc"><strong>DeepSeek V4.1 Flash</strong> reaches <strong>48.0%</strong> on Design and surpasses Claude Sonnet 5.5, compared with 20.0% on Reconstruction.</p>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="filter-group" role="group" aria-label="Track filter">
+        <button type="button" class="filter-btn active" data-mode="all">All Metrics</button>
+        <button type="button" class="filter-btn" data-mode="recon">Reconstruction</button>
+        <button type="button" class="filter-btn" data-mode="design">Design</button>
+      </div>
+      <span class="filter-hint">Click any numeric column header to sort.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead id="lb-head"></thead>
+        <tbody id="lb-body"></tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      Best results across all 11 agents are in <strong>bold</strong> and second-best are <u>underlined</u>.
+      <sup>&dagger;</sup>Text-only model evaluated on Design only.
+    </p>
+
+    <div class="pareto-block">
+      <div class="pareto-copy">
+        <h3>Most gains arrive at moderate cost</h3>
+        <div class="pareto-point">
+          <span class="pareto-num c-emerald">$0.38 / task</span>
+          <p><strong>GPT-6.1 Terra reaches 62.0% overall success</strong>, nearly matching Claude Opus 5.5 at a fraction of the API spend.</p>
+        </div>
+        <div class="pareto-point">
+          <span class="pareto-num c-blue">&lt;&frac14; cost</span>
+          <p>Near the top of the frontier, <strong>GPT-6.1 Sol matches Gemini 4 Argon within two points</strong> while costing less than one fourth as much and finishing in <strong>26.4 min</strong> versus 60.9 min.</p>
+        </div>
+      </div>
+      <figure class="figure-block">
+        <img src="static/img/fig_pareto.webp" alt="Mean API cost per task against overall success across evaluated models">
+        <figcaption>Mean API cost per task against overall success, showing the four-model Pareto frontier.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── DATA PIPELINE & EVALUATION SAFEGUARDS ───────────────── -->
+  <section id="pipeline" class="reveal">
+    <h2>
+      <svg class="h2-icon" width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="4.5" height="6" rx="1"/><rect x="13" y="3.5" width="4.5" height="5" rx="1"/><rect x="13" y="11.5" width="4.5" height="5" rx="1"/><path d="M7 10h3V6h3M10 10v4h3"/></svg>
+      Data Pipeline and Safeguards
+    </h2>
+
+    <figure class="figure-block">
+      <img src="static/img/pipeline.webp" alt="Data curation pipeline and isolated agent evaluation protocol">
+      <figcaption>
+        <strong>Curation and evaluation architecture.</strong> Aligned four-stage data curation across Reconstruction and Design (a) paired with an isolated offline verifier container (b).
+      </figcaption>
+    </figure>
+
+    <div class="safeguard-stack">
+      <div class="safeguard-row">
+        <div class="safeguard-art safeguard-art--amber" aria-hidden="true">
+          <svg width="136" height="82" viewBox="0 0 140 84" fill="none">
+            <rect x="12" y="10" width="116" height="64" rx="5" fill="#ffffff" stroke="#ebd5c5" stroke-width="1.3"/>
+            <path d="M24 26h46v32H24z" fill="#fdf3ec" stroke="#141821" stroke-width="1.6"/>
+            <circle cx="47" cy="42" r="9" fill="#ffffff" stroke="#b85018" stroke-width="1.6"/>
+            <path d="M47 29v26M34 42h26" stroke="#b85018" stroke-width="1" stroke-dasharray="2.5 2"/>
+            <path d="M24 19h46" stroke="#b85018" stroke-width="1.4"/>
+            <path d="M24 16v6M70 16v6" stroke="#b85018" stroke-width="1.4"/>
+            <path d="M84 26h32v32H84z" fill="#f6f8fb" stroke="#141821" stroke-width="1.6"/>
+            <path d="M84 35h32M84 49h32" stroke="#b85018" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="90" y="21" fill="#b85018" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">d &rarr; d&prime;</text>
+          </svg>
+        </div>
+        <div class="safeguard-copy">
+          <h3>1. Real-world sourcing with anti-memorization perturbations</h3>
+          <p>Screened from <strong>450k industrial CAD parts</strong>, classic machine-drawing textbooks, and published regulations across <strong>55 domains</strong> down to 200 tasks, stripping part names and perturbing driving dimensions to limit recall from pretraining.</p>
+        </div>
+      </div>
+
+      <div class="safeguard-row">
+        <div class="safeguard-art safeguard-art--emerald" aria-hidden="true">
+          <svg width="136" height="82" viewBox="0 0 140 84" fill="none">
+            <rect x="8" y="10" width="54" height="64" rx="5" fill="#ffffff" stroke="#c5e5d5" stroke-width="1.3"/>
+            <path d="M16 24h22M16 32h34M16 40h28M16 52h18" stroke="#16794c" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 60h30" stroke="#98a4b5" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M68 42h14" stroke="#16794c" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M78 38l4 4-4 4" stroke="#16794c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="108,16 130,28 130,54 108,66 86,54 86,28" fill="#ecf8f2" stroke="#16794c" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M108 16v25m0 0 22-13m-22 13L86 28m22 13v25" stroke="#16794c" stroke-width="1.3" stroke-dasharray="2.5 2"/>
+            <circle cx="108" cy="41" r="4.5" fill="#16794c"/>
+          </svg>
+        </div>
+        <div class="safeguard-copy">
+          <h3>2. Guaranteed task solvability</h3>
+          <p>Every Reconstruction sheet passes automated <strong>full-dimensioning checks</strong> and blind rebuild tests. Every Design task ships with an explicit <strong>reference CAD solid</strong> verified on both default and half-size refined FEM meshes.</p>
+        </div>
+      </div>
+
+      <div class="safeguard-row">
+        <div class="safeguard-art safeguard-art--blue" aria-hidden="true">
+          <svg width="136" height="82" viewBox="0 0 140 84" fill="none">
+            <rect x="12" y="18" width="44" height="48" rx="5" fill="#ffffff" stroke="#cbddf3" stroke-width="1.3"/>
+            <path d="M22 34h24M22 42h18M22 50h22" stroke="#98a4b5" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M68 12v60" stroke="#141821" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <rect x="80" y="14" width="48" height="56" rx="5" fill="#edf4fc" stroke="#1e5aa8" stroke-width="1.6"/>
+            <path d="M97 34v-4a7 7 0 0 1 14 0v4" stroke="#1e5aa8" stroke-width="1.7" stroke-linecap="round"/>
+            <rect x="93" y="34" width="22" height="17" rx="3" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.6"/>
+            <path d="M100 42.5l3 3 5.5-6" stroke="#16794c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M88 59h32" stroke="#1e5aa8" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="safeguard-copy">
+          <h3>3. Isolated offline grading and exploit prevention</h3>
+          <p>Reference solids and <strong>held-out load perturbations</strong> never enter the agent container. An offline verifier rebuilds the submitted script in a separate container, where empty scripts and 459 adversarial geometry counterexamples all fail.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AGENT BEHAVIOR STUDY ────────────────────────────────── -->
+  <section id="behavior" class="reveal">
+    <h2>
+      <svg class="h2-icon" width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10h3l2-5 3 10 2.2-5h4.8"/></svg>
+      Agent Behavior Study
+    </h2>
+
+    <div class="verdict-grid">
+      <div class="verdict-card verdict-card--blue">
+        <span class="verdict-num">93% &rarr; 32%</span>
+        <span class="verdict-title">Dense drawings break multi-view reading</span>
+        <p class="verdict-desc">Top agents solve over <strong>93%</strong> of sparse drawings (&lt;27 dims), yet GPT-6.1 Sol and Claude Opus 5.5 drop to <strong>32.3%</strong> and <strong>29.0%</strong> at 50+ dimensions.</p>
+      </div>
+      <div class="verdict-card verdict-card--amber">
+        <span class="verdict-num">6% vs 23%</span>
+        <span class="verdict-title">Design agents over-optimize to visible checks</span>
+        <p class="verdict-desc">Failed submissions from strong agents keep a median visible reserve of just <strong>6%</strong>, compared with <strong>23%</strong> for feasible parts that survive 10% unseen overloads.</p>
+      </div>
+      <div class="verdict-card verdict-card--emerald">
+        <span class="verdict-num">61%&ndash;93%</span>
+        <span class="verdict-title">Self-verification tracks feedback density</span>
+        <p class="verdict-desc">Strong Design agents spend <strong>61% to 93%</strong> of runtime inside FEM checks and verify their final edit in 92%+ of runs, whereas weaker models stall on invalid solids.</p>
+      </div>
+    </div>
+
+    <div class="behavior-grid">
+      <figure class="figure-block">
+        <img src="static/img/fig_failure.webp" alt="Failure modes across drawing density, design run outcomes, and visible safety margins">
+        <figcaption>
+          <strong>Failure modes across both tracks.</strong> (a) Reconstruction solved rate by dimension count, (b) Design run outcomes per model, and (c) extra load margin before violating a visible load case.
+        </figcaption>
+      </figure>
+      <figure class="figure-block">
+        <img src="static/img/fig_stages.webp" alt="Share of agent time spent on input reading, CAD coding, FEM checks, and render inspection">
+        <figcaption>
+          <strong>Share of wall-clock time per work stage.</strong> Design agents devote most runtime to iterative FEM simulation, while Reconstruction agents spend most time reading drawings and writing CAD code.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="takeaway-band">
+      <h3>Key Takeaways</h3>
+      <ul class="takeaway-list">
+        <li><strong>Blueprint comprehension remains the primary Reconstruction bottleneck.</strong> Over 93% of failed reconstructions stem from attaching printed dimensions to the wrong geometric feature rather than pose errors, and only Gemini 4 Argon preserves accuracy on dense multi-section sheets.</li>
+        <li><strong>Held-out load perturbations prevent Design saturation.</strong> On visible checks alone, GPT-6.1 Sol reaches <strong>98.0%</strong> feasibility, whereas unseen 10% overloads and directional shifts expose thin-margin over-optimization and bring top feasibility to <strong>70.0%</strong>.</li>
+        <li><strong>Meeting strength limits and lightweighting require distinct capabilities.</strong> Gemini 4 Argon, Claude Opus 5.5, and GPT-6.1 Terra achieve nearly identical Design feasibility (61%&ndash;62%), yet their Mass Efficiency reward spans from <strong>1.082</strong> down to <strong>0.738</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── CITATION ────────────────────────────────────────────── -->
+  <section id="citation" class="reveal">
+    <h2>
+      <svg class="h2-icon" width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10a1 1 0 0 1 1 1v13.5L10 13.8 4 17.5V4a1 1 0 0 1 1-1z"/></svg>
+      Citation
+    </h2>
+    <div class="bib-wrap">
+      <button type="button" id="copy-bib" class="copy-btn">Copy</button>
+      <pre id="bib-code" class="bib-pre">@article{liu2026cadagentbench,
+  title={CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows},
+  author={Liu, Jiale and Ke, Guanguan and Zhang, Shaokun and Zhang, Xinchen and Wang, Huazheng and Wu, Qingyun},
+  journal={arXiv preprint arXiv:2612.06015},
+  year={2026}
+}</pre>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    CADAgentBench &middot; Contact <a href="mailto:jjl7199@psu.edu">jjl7199@psu.edu</a>
+  </div>
+</footer>
+
+<script type="module" src="static/js/app.js?v=20261208a"></script>
+</body>
+</html>
